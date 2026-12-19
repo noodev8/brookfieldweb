@@ -373,27 +373,10 @@ button { cursor: pointer; }
 .case-note { margin-top: 1.75rem; font-size: .8125rem; color: #8E9A94; }
 
 /* --- Pricing ------------------------------------------------------------- */
-.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: stretch; }
-.plan { position: relative; display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 3rem 1.75rem 1.75rem; }
-.plan-featured { border: 2px solid var(--green); }
-.plan-badge { position: absolute; top: 1.35rem; left: 1.75rem; margin: 0; color: var(--green); font-weight: 750; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
 .plan-name { font-size: 1.375rem; letter-spacing: -.015em; }
-.plan-for { color: var(--muted); font-size: .9688rem; margin: .45rem 0 1.25rem; min-height: 3em; }
 .plan-price { display: flex; align-items: baseline; gap: .4rem; margin-bottom: .75rem; }
-.plan-best { font-weight: 650; color: var(--green); font-size: .9688rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
-.plan-terms { margin-top: auto; margin-bottom: 1rem; font-size: .8438rem; font-weight: 600; color: var(--muted); }
 .plan-price .amount { font-family: var(--font-display); font-size: 3.25rem; font-weight: 750; letter-spacing: -.04em; line-height: 1; }
 .plan-price .per { color: var(--muted); font-weight: 600; }
-.plan .ticks { margin-bottom: 1.75rem; }
-.plan .btn { width: 100%; }
-.free-build { display: flex; align-items: center; gap: .75rem; margin: -1rem 0 2.25rem; padding: 1rem 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); font-size: 1.0625rem; }
-.free-build .icon { width: 22px; height: 22px; color: var(--green); stroke-width: 2.6; }
-.free-build p { margin: 0; color: var(--ink-2); }
-.free-build strong { color: var(--ink); }
-.plan-compare { display: grid; grid-template-columns: auto 1fr 1fr; gap: 1rem 2.5rem; align-items: start; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line-strong); }
-.plan-compare h3 { white-space: nowrap; color: var(--green); }
-.plan-compare p { margin: 0; color: var(--ink-2); font-size: .9688rem; }
-.plan-compare strong { color: var(--ink); }
 .pricing-note { margin-top: 1.5rem; color: var(--ink-2); font-size: .9375rem; text-align: center; }
 
 /* --- FAQ ----------------------------------------------------------------- */
@@ -471,11 +454,7 @@ button { cursor: pointer; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .pillars { grid-template-columns: 1fr; max-width: 640px; }
   .leave-panel, .case, .faq-grid, .start-grid, .grow-grid { grid-template-columns: 1fr; }
-  .plan-compare { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
   .faq-grid .section-head { position: static; margin-bottom: 1rem; }
-  .plans { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
-  .plan-featured { order: -1; }
-  .plan-for { min-height: 0; }
 }
 
 @media (max-width: 720px) {
@@ -508,4 +487,71 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* --- Single offer (pricing) and hero price --------------------------------- */
+.hero-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .6rem; margin-top: 1.75rem; color: #FBF8F2; }
+.hero-price-amount { font-family: var(--font-display); font-size: clamp(2.5rem, 2vw + 1.75rem, 3.25rem); font-weight: 750; letter-spacing: -.04em; line-height: 1; color: var(--butter); }
+.hero-price-per { font-weight: 650; font-size: 1.125rem; }
+.hero-price-note { flex-basis: 100%; font-size: .9688rem; color: rgba(246, 242, 234, .78); }
+.offer { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); background: var(--white); border: 2px solid var(--green); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
+.offer-price { display: flex; flex-direction: column; padding: clamp(1.75rem, 4vw, 2.75rem); background: var(--green); color: var(--on-green); }
+.offer-price .plan-name { color: #FBF8F2; }
+.offer-price .plan-price { margin: 1.5rem 0 .9rem; }
+.offer-price .plan-price .amount { font-size: clamp(3.5rem, 3vw + 2.25rem, 4.5rem); color: var(--butter); }
+.offer-price .plan-price .per { color: var(--on-green-muted); font-size: 1.125rem; }
+.offer-setup { color: var(--on-green-muted); margin-bottom: 1.25rem; }
+.offer-setup strong { color: #FBF8F2; }
+.offer-terms { margin-bottom: 2rem; }
+.offer-terms li { color: var(--on-green); font-weight: 600; }
+.offer-price .btn { margin-top: auto; align-self: flex-start; }
+.offer-includes { padding: clamp(1.75rem, 4vw, 2.75rem); }
+.offer-h { margin-bottom: 1.25rem; font-weight: 750; font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+.offer-list { grid-template-columns: 1fr 1fr; gap: .75rem 2rem; }
+.offer-list strong { color: var(--ink); }
+@media (max-width: 980px) {
+  .offer { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; }
+}
+@media (max-width: 720px) {
+  .offer-list { grid-template-columns: 1fr; }
+  .offer-price .btn { align-self: stretch; }
+}
+
+/* --- SEO panel (features section) ------------------------------------------ */
+.seo-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; margin-top: clamp(2.5rem, 5vw, 4rem); padding: clamp(1.75rem, 4vw, 2.75rem); background: var(--green-soft); border-radius: var(--radius-lg); }
+.seo-copy .title { margin-bottom: .9rem; color: var(--green-deep); }
+.seo-copy p { color: var(--ink-2); }
+.seo-honest { margin-top: .9rem; font-size: .9375rem; font-weight: 600; }
+.seo-list { gap: .75rem; }
+.seo-list li { font-size: 1rem; }
+@media (max-width: 980px) {
+  .seo-panel { grid-template-columns: 1fr; }
+}
+
+/* --- Second and later case studies ----------------------------------------- */
+.case-next { margin-top: clamp(4rem, 8vw, 6.5rem); padding-top: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--on-green-line); }
+
+/* --- About ------------------------------------------------------------------ */
+.about-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+/* The photo is shown as a print on a table: white border, a tilt, tape, and a second print behind */
+.about-visual { position: relative; max-width: 340px; margin: 1.5rem auto; }
+.about-visual::before { content: ""; position: absolute; inset: 0; background: #EFE8DC; border-radius: 3px; box-shadow: var(--shadow); transform: rotate(5deg) translate(18px, 8px); }
+.about-photo { position: relative; margin: 0; padding: 14px 14px 62px; background: #FFFDF8; border-radius: 3px; box-shadow: 0 2px 4px rgba(27, 36, 32, .08), 0 22px 44px rgba(27, 36, 32, .2); transform: rotate(-3deg); transition: transform .35s ease; }
+.about-photo:hover { transform: rotate(-1deg); }
+.about-photo::after { content: ""; position: absolute; top: -13px; left: 50%; width: 104px; height: 30px; margin-left: -52px; background: rgba(243, 198, 83, .6); box-shadow: 0 1px 2px rgba(27, 36, 32, .12); transform: rotate(3deg); }
+.about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 1px; }
+.about-photo figcaption { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -.01em; color: var(--ink); line-height: 1.2; }
+.about-photo figcaption span { display: block; font-family: var(--font-body); font-weight: 550; font-size: .8125rem; letter-spacing: 0; color: var(--muted); }
+.about-copy .lede { margin: 1.25rem 0 1rem; }
+.about-copy > p:not(.eyebrow):not(.lede) { color: var(--ink-2); }
+.about-facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 2rem 0 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.about-facts strong { display: block; font-family: var(--font-display); font-size: 1.5rem; font-weight: 750; letter-spacing: -.02em; color: var(--green); }
+.about-facts span { font-size: .9375rem; color: var(--muted); }
+.about-copy .about-sign { font-weight: 650; color: var(--green); }
+@media (max-width: 980px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-visual { max-width: 280px; }
+}
+@media (max-width: 720px) {
+  .about-facts { grid-template-columns: 1fr; }
 }

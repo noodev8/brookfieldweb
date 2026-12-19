@@ -28,16 +28,6 @@
     });
   }
 
-  /* --- Pricing buttons preselect the plan in the enquiry form ------------- */
-  var planSelect = document.getElementById('f-plan');
-  document.querySelectorAll('[data-plan]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (!planSelect) return;
-      var want = a.getAttribute('data-plan');
-      Array.prototype.forEach.call(planSelect.options, function (o) { if (o.text === want) planSelect.value = o.value; });
-    });
-  });
-
   /* --- Enquiry form ------------------------------------------------------- */
   // If data-endpoint is set (e.g. your own API or a form service), the form POSTs JSON there.
   // Without one, it opens the visitor's email app with the enquiry filled in. Nothing is faked.
@@ -85,7 +75,7 @@
         'Name: ' + data.name,
         'Business: ' + data.business,
         'Type of business: ' + data.type,
-        'Plan: ' + data.plan,
+        'Current website: ' + data.website,
         'Email: ' + data.email,
         'Phone: ' + (data.phone || '-'),
         '',
