@@ -1,0 +1,7 @@
+# OS clutter
+.DS_Store
+Thumbs.db
+
+# Local secrets, if any are ever added
+.env
+.env.*
