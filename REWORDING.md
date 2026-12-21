@@ -20,10 +20,10 @@ Goal: replace the drafted copy in `index.html` with wording in the owner's own v
 | 5 | Real websites (examples) | `work` | Done |
 | 6 | Pricing | `pricing` | Done |
 | 7 | Four simple steps | `how` | Done |
-| 8 | Sectors | `sectors` | In progress |
-| 9 | Room to grow | `grow` | To do |
-| 10 | About | `about` | To do |
-| 11 | FAQ | `faq` | To do |
+| 8 | Sectors | `sectors` | Done |
+| 9 | Room to grow | `grow` | Done |
+| 10 | About | `about` | Done |
+| 11 | FAQ | `faq` | In progress: Q2 and Q12 updated; next time go through each question one by one |
 | 12 | Get started (contact) | `start` | To do |
 | 13 | Header and footer | — | To do |
 | 14 | Page title and search description | `<head>` | To do |
