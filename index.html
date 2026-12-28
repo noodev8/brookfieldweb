@@ -344,6 +344,7 @@
           <ul class="ticks ticks-light offer-terms">
             <li>No VAT to add</li>
             <li>No contract. Cancel any time with a month’s notice</li>
+            <li>If you leave, your domain name and content go with you</li>
           </ul>
           <a class="btn btn-primary btn-lg" href="#start">Get your website started</a>
         </div>
@@ -654,7 +655,7 @@
         <p class="eyebrow">Get started</p>
         <h2 id="start-title" class="headline">Let’s get your website started.</h2>
         <p class="lede">Tell us a little about your business and we’ll get back to you to talk it through. No jargon and no obligation, and you see your website before you pay anything.</p>
-        <!-- Contact details as given by the owner (December 2026). Switch to an @brookfieldweb.co.uk address once that domain and mailbox exist. The enquiry form sends to the email in the data-contact-email link. -->
+        <!-- Contact details as given by the owner (December 2026). Switch to an @brookfieldweb.co.uk address once that domain and mailbox exist. The enquiry form sends to ENQUIRY_TO (see api/enquiry.js); its fallback uses the data-contact-email link. -->
         <ul class="contact-list">
           <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:noodev8@gmail.com" data-contact-email>noodev8@gmail.com</a></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+447818443886">07818 443886</a></li>
@@ -662,8 +663,12 @@
         <p class="start-promise">You’ll speak to the people who will actually build your website.</p>
       </div>
 
-      <!-- Form posts to data-endpoint when one is set. Without an endpoint it falls back to opening the visitor's email app (see README.md). -->
-      <form class="enquiry" data-enquiry data-endpoint="" novalidate>
+      <!-- Sends through api/enquiry.js, which lists the settings it needs. If sending fails, the visitor is offered a ready-filled email. -->
+      <form class="enquiry" data-enquiry data-endpoint="/api/enquiry" novalidate>
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="f-blank">Leave this empty</label>
+          <input id="f-blank" name="leave_blank" type="text" tabindex="-1" autocomplete="off">
+        </div>
         <div class="field-row">
           <div class="field">
             <label for="f-name">Your name</label>
