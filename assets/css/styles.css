@@ -399,6 +399,17 @@ button { cursor: pointer; }
 .form-done { margin-top: 1rem; padding: 1rem; border-radius: 12px; background: var(--green-soft); color: var(--green-deep); }
 .form-done strong { display: block; margin-bottom: .2rem; }
 
+/* --- Privacy notice page ------------------------------------------------- */
+.notice { max-width: 44rem; }
+.notice .lede { margin-top: 1.25rem; }
+.notice h2 { margin: 2.5rem 0 .6rem; color: var(--green-deep); }
+.notice p, .notice li { color: var(--ink-2); }
+.notice ul { display: grid; gap: .5rem; margin: 0 0 1em; padding-left: 1.2rem; }
+.notice li::marker { color: var(--rust); }
+.notice strong { color: var(--ink); }
+.notice .notice-date { margin-top: 2.5rem; font-size: .9375rem; color: var(--muted); }
+.notice-footer { padding-top: 2rem; }
+
 /* --- Footer -------------------------------------------------------------- */
 .site-footer { background: var(--ink); color: var(--on-green-muted); padding: 4rem 0 2rem; font-size: .9688rem; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2rem; padding-bottom: 2.5rem; }
