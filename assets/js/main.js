@@ -29,8 +29,8 @@
   }
 
   /* --- Enquiry form ------------------------------------------------------- */
-  // If data-endpoint is set (e.g. your own API or a form service), the form POSTs JSON there.
-  // Without one, it opens the visitor's email app with the enquiry filled in. Nothing is faked.
+  // POSTs to data-endpoint (api/enquiry.js). If that fails, the visitor gets a link that opens
+  // their email app with the enquiry already written, so it isn't lost.
   var form = document.querySelector('[data-enquiry]');
   if (form) {
     var errorBox = form.querySelector('[data-form-error]');
@@ -56,21 +56,31 @@
       errorBox.hidden = true;
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
-      var endpoint = form.getAttribute('data-endpoint');
+      var btn = form.querySelector('[type="submit"]');
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      done.hidden = true;
+      fetch(form.getAttribute('data-endpoint'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (reply) {
+          if (!reply.ok) throw new Error('not sent');
+          form.reset();
+          done.hidden = false;
+          done.innerHTML = '<strong>Thanks, we’ve got your enquiry.</strong>We’ll be in touch soon.';
+          done.focus();
+        })
+        .catch(function () {
+          var link = document.createElement('a');
+          link.href = mailtoFor(data);
+          link.textContent = 'Send it by email instead';
+          errorBox.textContent = 'Sorry, that didn’t send. ';
+          errorBox.append(link, ' (it’s already written for you), or write to ' + to + '.');
+          errorBox.hidden = false;
+        })
+        .finally(function () { btn.disabled = false; btn.textContent = label; });
+    });
 
-      if (endpoint) {
-        var btn = form.querySelector('[type="submit"]');
-        btn.disabled = true; btn.textContent = 'Sending…';
-        fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); showDone(true); form.reset(); })
-          .catch(function () {
-            errorBox.hidden = false;
-            errorBox.textContent = 'Sorry, that didn’t send. Please email us at ' + to + ' instead.';
-          })
-          .finally(function () { btn.disabled = false; btn.textContent = 'Get your website started'; });
-        return;
-      }
-
+    function mailtoFor(data) {
       var body = [
         'Name: ' + data.name,
         'Business: ' + data.business,
@@ -81,16 +91,7 @@
         '',
         data.message || ''
       ].join('\n');
-      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Website enquiry: ' + data.business) + '&body=' + encodeURIComponent(body);
-      showDone(false);
-    });
-
-    function showDone(sent) {
-      done.hidden = false;
-      done.innerHTML = sent
-        ? '<strong>Thanks, we’ve got your enquiry.</strong>We’ll be in touch soon.'
-        : '<strong>Your email app should now open with your enquiry filled in.</strong>Just press send. If nothing opened, email us at <a href="mailto:' + to + '">' + to + '</a>.';
-      done.focus();
+      return 'mailto:' + to + '?subject=' + encodeURIComponent('Website enquiry: ' + data.business) + '&body=' + encodeURIComponent(body);
     }
   }
 
@@ -110,6 +111,27 @@
     };
     new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; update(); }).observe(heroEl);
     new IntersectionObserver(function (es) { startVisible = es[0].isIntersecting; update(); }).observe(startEl);
+  }
+
+  /* --- Example video: plays silently while on screen, with a pause button ---
+     With reduced motion it waits for the button. */
+  var example = document.querySelector('[data-example-video]');
+  var exampleToggle = document.querySelector('[data-example-toggle]');
+  if (example && exampleToggle) {
+    var stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var playExample = function () { var p = example.play(); if (p) p.catch(function () {}); };
+    example.addEventListener('play', function () { exampleToggle.textContent = 'Pause'; });
+    example.addEventListener('pause', function () { exampleToggle.textContent = 'Play'; });
+    exampleToggle.addEventListener('click', function () {
+      stopped = !example.paused;
+      if (stopped) example.pause(); else playExample();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) example.pause();
+        else if (!stopped) playExample();
+      }, { threshold: 0.4 }).observe(example);
+    }
   }
 
   var year = document.querySelector('[data-year]');
