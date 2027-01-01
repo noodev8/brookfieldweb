@@ -9,7 +9,7 @@
 'use strict';
 
 // Longest value we accept for each field.
-const LIMITS = { name: 100, business: 150, email: 254, phone: 40, type: 60, website: 60, message: 5000 };
+const LIMITS = { business: 150, town: 100, name: 100, email: 254 };
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -29,10 +29,10 @@ module.exports = async function handler(req, res) {
   for (const [field, max] of Object.entries(LIMITS)) {
     const value = typeof input[field] === 'string' ? input[field].trim() : '';
     if (value.length > max) return res.status(400).json({ error: 'Too long: ' + field });
-    data[field] = field === 'message' ? value : value.replace(/\s+/g, ' ');
+    data[field] = value.replace(/\s+/g, ' ');
   }
-  if (!data.name || !data.business || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(data.email)) {
-    return res.status(400).json({ error: 'Name, business and a valid email are needed' });
+  if (!data.business || !data.town || !data.name || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(data.email)) {
+    return res.status(400).json({ error: 'Business, town, name and a valid email are needed' });
   }
 
   const { RESEND_API_KEY, ENQUIRY_FROM, ENQUIRY_TO } = process.env;
@@ -50,16 +50,12 @@ module.exports = async function handler(req, res) {
         from: ENQUIRY_FROM,
         to: [ENQUIRY_TO],
         reply_to: data.email, // so pressing Reply goes to the customer
-        subject: 'Website enquiry: ' + data.business,
+        subject: 'Free preview: ' + data.business + ', ' + data.town,
         text: [
-          'Name: ' + data.name,
           'Business: ' + data.business,
-          'Type of business: ' + (data.type || '-'),
-          'Current website: ' + (data.website || '-'),
-          'Email: ' + data.email,
-          'Phone: ' + (data.phone || '-'),
-          '',
-          data.message || '(no message)'
+          'Town: ' + data.town,
+          'Name: ' + data.name,
+          'Email: ' + data.email
         ].join('\n')
       })
     });

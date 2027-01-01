@@ -49,7 +49,7 @@
       });
       if (firstBad) {
         errorBox.hidden = false;
-        errorBox.textContent = 'Please add your name, business name and a valid email address so we can reply.';
+        errorBox.textContent = 'Please add your business name, town, name and a valid email address so we can reply.';
         firstBad.focus();
         return;
       }
@@ -66,7 +66,7 @@
           if (!reply.ok) throw new Error('not sent');
           form.reset();
           done.hidden = false;
-          done.innerHTML = '<strong>Thanks, we’ve got your enquiry.</strong>We’ll be in touch soon.';
+          done.innerHTML = '<strong>Thanks, we’ve got your details.</strong>We’ll be in touch about your preview.';
           done.focus();
         })
         .catch(function () {
@@ -82,16 +82,12 @@
 
     function mailtoFor(data) {
       var body = [
-        'Name: ' + data.name,
         'Business: ' + data.business,
-        'Type of business: ' + data.type,
-        'Current website: ' + data.website,
-        'Email: ' + data.email,
-        'Phone: ' + (data.phone || '-'),
-        '',
-        data.message || ''
+        'Town: ' + data.town,
+        'Name: ' + data.name,
+        'Email: ' + data.email
       ].join('\n');
-      return 'mailto:' + to + '?subject=' + encodeURIComponent('Website enquiry: ' + data.business) + '&body=' + encodeURIComponent(body);
+      return 'mailto:' + to + '?subject=' + encodeURIComponent('Free preview: ' + data.business + ', ' + data.town) + '&body=' + encodeURIComponent(body);
     }
   }
 
@@ -111,27 +107,6 @@
     };
     new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; update(); }).observe(heroEl);
     new IntersectionObserver(function (es) { startVisible = es[0].isIntersecting; update(); }).observe(startEl);
-  }
-
-  /* --- Example video: plays silently while on screen, with a pause button ---
-     With reduced motion it waits for the button. */
-  var example = document.querySelector('[data-example-video]');
-  var exampleToggle = document.querySelector('[data-example-toggle]');
-  if (example && exampleToggle) {
-    var stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var playExample = function () { var p = example.play(); if (p) p.catch(function () {}); };
-    example.addEventListener('play', function () { exampleToggle.textContent = 'Pause'; });
-    example.addEventListener('pause', function () { exampleToggle.textContent = 'Play'; });
-    exampleToggle.addEventListener('click', function () {
-      stopped = !example.paused;
-      if (stopped) example.pause(); else playExample();
-    });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        if (!es[0].isIntersecting) example.pause();
-        else if (!stopped) playExample();
-      }, { threshold: 0.4 }).observe(example);
-    }
   }
 
   var year = document.querySelector('[data-year]');

@@ -11,19 +11,15 @@ Goal: replace the drafted copy in `index.html` with wording in the owner's own v
 
 ## Sections
 
+The page was cut from about 3,300 words to 1,000 and redesigned in January 2027, with the owner. The earlier wording is in git history.
+
 | # | Section | id | Status |
 |---|---------|----|--------|
-| 1 | Hero (top of page) | `top` | Done |
-| 2 | Why it matters (stats) | `why` | Done |
-| 3 | Your website, in your hands (admin) | `admin` | Done |
-| 4 | Rather leave it to us? | `leave-it-to-us` | Done |
-| 5 | Real websites (examples) | `work` | Done |
-| 6 | Pricing | `pricing` | Done |
-| 7 | Four simple steps | `how` | Done |
-| 8 | Sectors | `sectors` | Done |
-| 9 | Room to grow | `grow` | Done |
-| 10 | About | `about` | Done |
-| 11 | FAQ | `faq` | In progress: Q2 and Q12 updated; next time go through each question one by one |
-| 12 | Get started (contact) | `start` | To do |
-| 13 | Header and footer | — | To do |
-| 14 | Page title and search description | `<head>` | To do |
+| 1 | Opening | `top` | Agreed with the owner |
+| 2 | Real websites | `work` | Agreed with the owner |
+| 3 | Facebook, Google and the figures | `why` | Agreed with the owner |
+| 4 | Change it yourself, or leave it to us | `looked-after` | Draft wording |
+| 5 | See it first, then decide (steps and price) | `pricing` | Draft wording |
+| 6 | About | `about` | Draft wording |
+| 7 | Questions | `faq` | Draft wording |
+| 8 | Get a preview (form) | `start` | Draft wording |
