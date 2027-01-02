@@ -15,11 +15,13 @@ The page was cut from about 3,300 words to 1,000 and redesigned in January 2027,
 
 | # | Section | id | Status |
 |---|---------|----|--------|
-| 1 | Opening | `top` | Agreed with the owner |
-| 2 | Real websites | `work` | Agreed with the owner |
-| 3 | Facebook, Google and the figures | `why` | Agreed with the owner |
-| 4 | Change it yourself, or leave it to us | `looked-after` | Draft wording |
-| 5 | See it first, then decide (steps and price) | `pricing` | Draft wording |
-| 6 | About | `about` | Draft wording |
-| 7 | Questions | `faq` | Draft wording |
-| 8 | Get a preview (form) | `start` | Draft wording |
+| 1 | Opening | `top` | Headline agreed; the line under it is draft wording |
+| 2 | What you get (benefits first) | `benefits` | Draft wording |
+| 3 | Real websites | `work` | Agreed with the owner |
+| 4 | Facebook, Google and the figures | `why` | Agreed with the owner |
+| 5 | Why not just… (yourself, a template, an agency) | `instead` | Draft wording |
+| 6 | See it first, then decide (steps and price) | `pricing` | Draft wording |
+| 7 | Room to grow (coming soon) | `grow` | Draft wording |
+| 8 | About | `about` | Draft wording |
+| 9 | Questions | `faq` | Draft wording |
+| 10 | Get a preview (form) | `start` | Draft wording |

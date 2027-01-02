@@ -407,14 +407,10 @@ button { cursor: pointer; }
 .d-bill-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding: 1.5rem clamp(1.25rem, 3.5vw, 2.5rem); background: var(--green); }
 .d-bill-foot .ticks { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
 .d-bill-foot .ticks li { display: block; padding: 0 0 0 1.6rem; border: 0; color: var(--on-green); font-weight: 600; }
-.d-covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4.5rem); margin-top: clamp(2.5rem, 5vw, 3.5rem); }
-.d-covers h3 { margin-bottom: 1.1rem; }
-.d-covers .ticks { gap: .65rem; }
-.d-covers .ticks li { font-size: 1.0313rem; }
 .d-terms { margin-top: 2.25rem; color: var(--ink-2); font-size: .9688rem; }
 
 @media (max-width: 980px) {
-  .d-hero-grid, .d-why, .d-two, .d-covers { grid-template-columns: minmax(0, 1fr); }
+  .d-hero-grid, .d-why, .d-two { grid-template-columns: minmax(0, 1fr); }
   .d-hero-copy { padding-bottom: 0; }
   .d-show { height: auto; }
 }
@@ -471,8 +467,6 @@ body { line-height: 1.7; }
 .d-bill-foot { padding-block: 2rem; background: var(--green-soft); }
 .d-bill-foot .ticks li { color: var(--green-deep); }
 .d-bill-foot .ticks li::before { background-color: var(--white); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F7A55' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E"); }
-.d-covers { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
-.d-covers .ticks { gap: 1rem; }
 .faq summary { padding: 1.6rem 0; }
 .faq-a { padding-bottom: 1.9rem; }
 @media (max-width: 980px) {
@@ -562,3 +556,55 @@ body { line-height: 1.7; }
 .d-grow li .icon { width: 26px; height: 26px; margin-top: .1rem; color: var(--green); stroke-width: 1.8; }
 @media (max-width: 980px) { .d-grow-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) { .d-grow ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* --- What you get: three pictures and four short benefits ---------------------------- */
+.d-gains { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 4vw, 3.5rem); margin-top: clamp(3rem, 6vw, 5rem); padding: clamp(1.75rem, 3.5vw, 2.75rem); border-radius: 20px; background: var(--white); box-shadow: var(--shadow); list-style: none; }
+.d-gains p { margin-top: .5rem; color: var(--ink-2); text-wrap: pretty; }
+@media (max-width: 720px) { .d-gains { grid-template-columns: minmax(0, 1fr); } }
+.d-work .case-body .case-why { margin: .75rem 0 0; font-weight: 600; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+.d-bill .d-inc { display: grid; gap: .6rem; margin-top: 1.1rem; }
+.d-bill .d-inc li { display: block; padding: 0 0 0 1.6rem; border: 0; }
+/* Menu graphic: a new menu laid over the old one */
+.d-menu { position: relative; width: min(100%, 370px); height: 340px; }
+.d-menu-old, .d-menu-new { position: absolute; border-radius: 10px; box-shadow: var(--shadow); }
+.d-menu-old { inset: 14px 50px 40px 10px; padding-top: .8rem; line-height: 1.2; background: var(--green); color: var(--on-green); font-family: var(--font-display); font-weight: 650; text-align: center; transform: rotate(-4deg); }
+.d-menu-new { inset: 68px 12px 14px 44px; display: flex; flex-direction: column; justify-content: center; padding: 1.25rem 1.5rem 2rem; background: var(--white); transform: rotate(2deg); }
+.d-way .d-menu-name { margin-bottom: .9rem; padding-bottom: .8rem; border-bottom: 2px solid var(--butter); font-family: var(--font-display); font-size: 1.625rem; font-weight: 700; line-height: 1.1; text-align: center; color: var(--ink); }
+.d-menu ul { display: grid; gap: .6rem; list-style: none; }
+.d-menu li { display: flex; justify-content: space-between; gap: 1rem; font-size: .9688rem; line-height: 1.4; color: var(--ink-2); }
+.d-menu li b { font-weight: 650; color: var(--rust); }
+.d-after .d-way .d-menu-live { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: .45rem; padding: .5rem .95rem; border-radius: 99px; background: var(--green); color: var(--on-green); font-size: .9375rem; font-weight: 600; line-height: 1.3; box-shadow: var(--shadow); }
+.d-menu-live .icon { width: 17px; height: 17px; stroke-width: 3; }
+.d-bill ol > li { align-items: start; }
+.d-tonight { font-weight: inherit; color: var(--rust); }
+@media (min-width: 981px) { .d-after .d-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem); } }
+.d-hours, .d-post { width: min(100%, 370px); border-radius: 12px; box-shadow: var(--shadow); }
+.d-hours { padding: 1.4rem 1.5rem 1.5rem; background: var(--white); }
+.d-after .d-way .d-hours-name { margin-bottom: .6rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--ink); }
+.d-hours ul { list-style: none; }
+.d-hours li { display: flex; align-items: center; gap: .8rem; padding: .55rem 0; border-top: 1px solid var(--line); font-size: .9688rem; line-height: 1.4; color: var(--ink); }
+.d-hours li b { margin-left: auto; font-weight: 600; color: var(--ink-2); }
+.d-hours li i { position: relative; width: 36px; height: 20px; flex: none; border-radius: 99px; background: var(--green-mid); }
+.d-hours li i::after { content: ""; position: absolute; top: 3px; right: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); }
+.d-hours .is-off i { background: #C9C2B5; }
+.d-hours .is-off i::after { right: auto; left: 3px; }
+.d-hours .is-off b { color: var(--rust); }
+.d-after .d-way .d-hours-note { margin-top: .6rem; padding: .6rem .9rem; border-radius: 8px; background: var(--butter); color: var(--ink); font-size: .9375rem; font-weight: 600; line-height: 1.35; }
+.d-post { position: relative; display: flex; flex-direction: column; height: 330px; overflow: hidden; background: var(--green); }
+.d-post img { width: 100%; height: 196px; object-fit: cover; }
+.d-after .d-way .d-post-logo { position: absolute; top: 158px; left: 50%; display: grid; place-content: center; width: 76px; height: 76px; margin-left: -38px; border: 3px solid var(--green); border-radius: 50%; background: var(--butter); color: var(--ink); font-size: .8125rem; font-weight: 700; line-height: 1.15; text-align: center; }
+.d-post-words { margin-top: auto; padding: 0 1rem 1.1rem; text-align: center; }
+.d-after .d-way .d-post-words p { max-width: none; margin: 0; color: var(--on-green); line-height: 1.35; }
+.d-after .d-way .d-post-words .d-post-big { font-family: var(--font-display); font-size: 1.625rem; font-weight: 700; line-height: 1.2; }
+@media (min-width: 981px) { .d-bill .d-inc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 2.5rem; } }
+@media (max-width: 720px) {
+  .d-work .case-body .case-why { grid-column: 1 / -1; }
+  .d-bill ol > li { position: relative; display: block; }
+  .d-bill ol > li > .d-sum { position: absolute; top: 1.4rem; right: 1.25rem; }
+  .d-bill ol > li > div > h3, .d-bill ol > li > div > p { padding-right: 6rem; }
+}
+/* --- Why not just… --------------------------------------------------------- */
+.d-instead { padding: clamp(3.5rem, 7vw, 6rem) 0; background: var(--green-soft); }
+.d-instead ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(2rem, 4vw, 3.5rem); margin-top: clamp(2rem, 4vw, 3rem); list-style: none; }
+.d-instead p { margin-top: .75rem; color: var(--ink-2); text-wrap: pretty; }
+@media (max-width: 980px) { .d-instead ul { grid-template-columns: minmax(0, 1fr); } }
